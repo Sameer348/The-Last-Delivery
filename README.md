@@ -1,0 +1,100 @@
+# The Last Delivery
+
+![The Last Delivery](docs/feature_graphic.png)
+
+A top-down cyberpunk bicycle-courier game for iPhone and iPad, built with
+Flutter and Flame.
+
+Vesper City is drowning in neon and rain, and Helix Logistics' drones have
+taken almost every delivery route. You ride for the Last Mile Collective, the
+city's last human couriers. Steer with a virtual joystick, beat the clock,
+weave through traffic and storms, and get every parcel where it needs to go.
+Along the way, hidden data shards show what Helix has been hiding about the
+weather.
+
+**Fully offline. No ads, analytics, tracking, accounts or network access.**
+Progress is saved only on the device. See [PRIVACY.md](PRIVACY.md).
+
+## Screenshots
+
+| Main menu | Missions | Briefing |
+|:---:|:---:|:---:|
+| <img src="docs/screenshots/menu.png" width="240" alt="Main menu"> | <img src="docs/screenshots/missions.png" width="240" alt="Mission select"> | <img src="docs/screenshots/briefing.png" width="240" alt="Mission briefing"> |
+| **Gameplay** | **Garage** | **Settings** |
+| <img src="docs/screenshots/gameplay.png" width="240" alt="Gameplay"> | <img src="docs/screenshots/garage.png" width="240" alt="Garage"> | <img src="docs/screenshots/settings.png" width="240" alt="Settings"> |
+
+## Features
+
+- 8 story missions with pickups, drop-offs, timers and star ratings
+- Free Ride mode for exploring and collecting coins
+- Procedurally laid-out city with lane-following traffic and obstacles
+- Rain, splashes, night lighting with headlight cones, lightning storms,
+  particles and screen shake
+- Original, locally synthesized music and sound effects
+- Garage with 5 bikes (bought with coins, unlocked by stars or data shards)
+- Hidden data shards that unlock story logs in the Data Archive
+- Settings: music/effects volume, haptics, reduce motion, joystick size
+- Portrait, safe-area aware, iPhone SE through iPad Pro
+
+## Project layout
+
+```
+lib/
+  app/        App shell, routes, theme, service wiring
+  game/       Flame game: components, systems (movement, collisions,
+              missions, routing), VFX, city generation
+  models/     Missions, bikes, settings, progress, story logs
+  screens/    Flutter UI screens
+  services/   Storage (SharedPreferences), audio, haptics
+  widgets/    Custom neon UI components
+assets/audio/ Generated WAV files
+docs/         Feature graphic and screenshots
+tools/
+  audio/      generate_audio.py: synthesizes all audio (Python stdlib)
+  branding/   Renders the app icon, launch logo and feature graphic
+test/         Unit, widget, layout-size and performance tests
+```
+
+Game logic (`lib/game`, `lib/models`, `lib/services`) is independent of the
+UI; screens talk to the game through `ValueNotifier`s and a `GameEvent`
+callback.
+
+## Development
+
+```sh
+flutter pub get
+flutter analyze
+flutter test
+flutter run            # simulator or device
+```
+
+Regenerate assets (outputs are committed, so this is optional):
+
+```sh
+python3 -I tools/audio/generate_audio.py
+flutter test tools/branding/render_branding_test.dart
+sh tools/branding/install_branding.sh
+```
+
+## Release (iOS)
+
+1. In Xcode (`ios/Runner.xcworkspace`), set your Team and a bundle id you
+   own under *Signing & Capabilities* (current id:
+   `com.lastdelivery.theLastDelivery`).
+2. Bump `version:` in `pubspec.yaml` for each upload.
+3. Build: `flutter build ipa --release`, then upload the
+   `build/ios/ipa/*.ipa` with Transporter or Xcode Organizer.
+4. App Store Connect privacy label: **Data Not Collected**. No tracking.
+   Export compliance: no non-exempt encryption (already set in
+   `Info.plist`).
+
+Minimum iOS version: 15.0.
+
+## About the developer
+
+Made by **Sameer** ([@Sameer348](https://github.com/Sameer348)), an indie
+developer building small, polished mobile games with Flutter. You can find
+my other projects on my [GitHub profile](https://github.com/Sameer348).
+
+Bug reports and ideas are welcome as
+[issues](https://github.com/Sameer348/The-Last-Delivery/issues).
