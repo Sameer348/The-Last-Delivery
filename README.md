@@ -23,6 +23,15 @@ Progress is saved only on the device. See [PRIVACY.md](PRIVACY.md).
 | **Gameplay** | **Garage** | **Settings** |
 | <img src="docs/screenshots/gameplay.png" width="240" alt="Gameplay"> | <img src="docs/screenshots/garage.png" width="240" alt="Garage"> | <img src="docs/screenshots/settings.png" width="240" alt="Settings"> |
 
+## App Store
+
+Everything needed for the App Store listing is in
+[docs/app-store/listing.md](docs/app-store/listing.md): description,
+keywords, category (Games › Racing, Action), age rating, review notes and
+upload-ready screenshots for iPhone 6.9" and iPad 13". The public privacy
+policy is [PRIVACY_POLICY.md](PRIVACY_POLICY.md); the technical privacy
+audit is [PRIVACY.md](PRIVACY.md).
+
 ## Features
 
 - 8 story missions with pickups, drop-offs, timers and star ratings
