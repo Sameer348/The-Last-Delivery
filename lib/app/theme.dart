@@ -19,10 +19,16 @@ abstract final class AppColors {
 }
 
 /// System fonts only: no font files are downloaded at runtime and nothing
-/// extra is bundled. Avenir Next and Menlo ship with every iPhone.
+/// extra is bundled. Avenir Next and Menlo ship with every iPhone; Android
+/// falls back to Roboto and its built-in monospace.
 abstract final class AppFonts {
   static const String display = 'Avenir Next';
   static const String mono = 'Menlo';
+
+  /// Menlo is Apple-only. Android resolves 'monospace' to its sans mono
+  /// (Droid Sans Mono); it must come before 'Courier', which Android
+  /// aliases to a serif typewriter face.
+  static const List<String> monoFallback = <String>['monospace', 'Courier'];
   static const List<String> fallback = <String>['Helvetica Neue', 'Roboto'];
 }
 
@@ -68,7 +74,7 @@ abstract final class AppText {
 
   static const TextStyle label = TextStyle(
     fontFamily: AppFonts.mono,
-    fontFamilyFallback: <String>['Courier', 'monospace'],
+    fontFamilyFallback: AppFonts.monoFallback,
     fontSize: 11,
     fontWeight: FontWeight.w500,
     letterSpacing: 2.5,

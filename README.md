@@ -2,8 +2,8 @@
 
 ![The Last Delivery](docs/feature_graphic.png)
 
-A top-down cyberpunk bicycle-courier game for iPhone and iPad, built with
-Flutter and Flame.
+A top-down cyberpunk bicycle-courier game for iPhone, iPad and Android,
+built with Flutter and Flame.
 
 Vesper City is drowning in neon and rain, and Helix Logistics' drones have
 taken almost every delivery route. You ride for the Last Mile Collective, the
@@ -34,7 +34,7 @@ Progress is saved only on the device. See [PRIVACY.md](PRIVACY.md).
 - Garage with 5 bikes (bought with coins, unlocked by stars or data shards)
 - Hidden data shards that unlock story logs in the Data Archive
 - Settings: music/effects volume, haptics, reduce motion, joystick size
-- Portrait, safe-area aware, iPhone SE through iPad Pro
+- Portrait, safe-area aware, iPhone SE through iPad Pro, and Android phones
 
 ## Project layout
 
@@ -89,6 +89,24 @@ sh tools/branding/install_branding.sh
    `Info.plist`).
 
 Minimum iOS version: 15.0.
+
+## Android
+
+Uses system fonts only (Roboto and the built-in monospace stand in for
+Avenir Next and Menlo). Release builds request no permissions: the
+`INTERNET` permission exists only in the debug/profile manifests, for
+Flutter hot reload.
+
+```sh
+flutter build apk --release --target-platform android-arm64
+adb install -r build/app/outputs/flutter-apk/app-release.apk
+```
+
+Release builds are signed with the debug key for local testing. Before a
+Play Store upload, add your own keystore (never commit it; `*.jks`,
+`*.keystore` and `key.properties` are gitignored) and change the
+`applicationId` in `android/app/build.gradle.kts` if you want a different
+one.
 
 ## About the developer
 

@@ -12,7 +12,7 @@ class CreditsScreen extends StatelessWidget {
     ('Game design & code', 'The Last Delivery team'),
     ('Engine', 'Flutter · Flame'),
     ('Art direction', 'Procedural neon, drawn in code'),
-    ('Typography', 'Avenir Next · Menlo (iOS system fonts)'),
+    ('Typography', 'Avenir Next · Menlo (system fonts)'),
   ];
 
   @override

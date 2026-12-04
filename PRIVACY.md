@@ -54,6 +54,17 @@ The app requests **no** permissions. `Info.plist` contains no
 `SKAdNetworkItems`, and no background modes. `ITSAppUsesNonExemptEncryption`
 is `false`.
 
+## Android permissions
+
+The release manifest (`android/app/src/main/AndroidManifest.xml`) declares
+**no** `uses-permission` entries, so the release APK has no `INTERNET`
+permission and cannot open network connections. Flutter's template adds
+`INTERNET` only to the debug and profile manifests, for hot reload during
+development. Verified on a device with `adb shell dumpsys package`: the only
+permission is the signature-level
+`DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION` that Android generates for every
+app. Progress is stored in the app's private SharedPreferences file.
+
 ## App Store privacy label
 
 "Data Not Collected".
