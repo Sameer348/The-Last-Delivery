@@ -9,8 +9,8 @@ Apple's limits.
 |---|---|
 | Name (max 30) | `The Last Delivery` (17) |
 | Subtitle (max 30) | `Neon courier racing, offline` (28) |
-| Bundle ID | `com.lastdelivery.theLastDelivery` |
-| SKU | `the-last-delivery-ios` |
+| Bundle ID | `com.libaasmahal.thelastdelivery` |
+| SKU | `thelastdelivery-ios-001` |
 | Primary category | **Games**, subcategories **Racing** and **Action** |
 | Secondary category | **Entertainment** (optional) |
 | Content rights | Contains no third-party content |

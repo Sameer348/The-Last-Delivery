@@ -87,12 +87,18 @@ sh tools/branding/install_branding.sh
 
 ## Release (iOS)
 
-1. In Xcode (`ios/Runner.xcworkspace`), set your Team and a bundle id you
-   own under *Signing & Capabilities* (current id:
-   `com.lastdelivery.theLastDelivery`).
+1. The app is published under team `B365NP3ZV8` with bundle id
+   `com.libaasmahal.thelastdelivery`. To use your own account, change the
+   Team and bundle id under *Signing & Capabilities* in Xcode
+   (`ios/Runner.xcworkspace`) and `teamID` in `tool/ExportOptions.plist`.
 2. Bump `version:` in `pubspec.yaml` for each upload.
-3. Build: `flutter build ipa --release`, then upload the
-   `build/ios/ipa/*.ipa` with Transporter or Xcode Organizer.
+3. Build and upload (Xcode must be signed in to the team's Apple account):
+   ```sh
+   flutter build ipa --release --no-codesign
+   xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive \
+     -exportPath build/ios/upload -exportOptionsPlist tool/ExportOptions.plist \
+     -allowProvisioningUpdates
+   ```
 4. App Store Connect privacy label: **Data Not Collected**. No tracking.
    Export compliance: no non-exempt encryption (already set in
    `Info.plist`).
